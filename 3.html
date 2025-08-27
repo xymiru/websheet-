@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apendiks C: Mga Solusyon Kapag Nag-Crash ang Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a1b9a;
+            --secondary: #9c27b0;
+            --accent: #7b1fa2;
+            --light: #f3e5f5;
+            --dark: #4a148c;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: #fafafa;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-light);
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .solution-card {
+            transition: transform 0.3s;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(106, 27, 154, 0.2);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .troubleshooting-step {
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+            background-color: var(--light);
+            margin-bottom: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .emergency-contact {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .prevention-tip {
+            background-color: #f3e5f5;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .priority-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .bg-purple-light {
+            background-color: var(--light);
+        }
+        
+        .btn-purple {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-purple:hover {
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .text-purple {
+            color: var(--primary);
+        }
+        
+        .badge-high {
+            background-color: var(--primary);
+        }
+        
+        .badge-medium {
+            background-color: var(--secondary);
+        }
+        
+        .badge-low {
+            background-color: #ab47bc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-table-cells-large me-2"></i>Websheet Organizer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quick-fixes">Mga Quick Fix</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#troubleshooting">Troubleshooting</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#prevention">Pag-iwas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Apendiks C: Mga Solusyon Kapag Nag-Crash ang Website</h1>
+            <p class="lead">Gabay sa emergency troubleshooting at problem solving</p>
+            <a href="#quick-fixes" class="btn btn-light btn-lg mt-3">Simulan ang Troubleshooting</a>
+        </div>
+    </section>
+
+    <!-- Quick Fixes Section -->
+    <section id="quick-fixes" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Mga Unang Hakbang (Quick Fixes)</h2>
+            <p class="text-center mb-5">Subukan muna ang mga simpleng solusyon bago magpatuloy sa mas kumplikadong troubleshooting</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="step-number">1</div>
+                                <h4 class="card-title mb-0">Refresh ang Pahina</h4>
+                            </div>
+                            <p class="card-text">Madalas ay naayos ng simpleng pag-refresh ang mga pansamantalang isyu.</p>
+                            <div class="troubleshooting-step">
+                                <strong>Pindutin ang F5 o Ctrl + R (Cmd + R sa Mac)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="step-number">2</div>
+                                <h4 class="card-title mb-0">Check ng Internet Connection</h4>
+                            </div>
+                            <p class="card-text">Siguraduhin na stable ang iyong koneksyon sa internet.</p>
+                            <div class="troubleshooting-step">
+                                <strong>Subukang mag-load ng ibang website o i-restart ang iyong router</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="step-number">3</div>
+                                <h4 class="card-title mb-0">Mag-clear ng Browser Cache</h4>
+                            </div>
+                            <p class="card-text">Minsan ay nagdudulot ng problema ang mga naka-cache na file.</p>
+                            <div class="troubleshooting-step">
+                                <strong>Pumunta sa settings ng browser at i-clear ang browsing data/cache</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="step-number">4</div>
+                                <h4 class="card-title mb-0">Subukan ang Ibang Browser</h4>
+                            </div>
+                            <p class="card-text">Alamin kung browser-specific ang problema.</p>
+                            <div class="troubleshooting-step">
+                                <strong>Subukan ang Chrome, Firefox, Edge, o Safari</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Troubleshooting Section -->
+    <section id="troubleshooting" class="py-5 bg-purple-light">
+        <div class="container">
+            <h2 class="text-center section-title">Mga Hakbang sa Troubleshooting</h2>
+            <p class="text-center mb-5">Kung hindi gumana ang mga quick fixes, subukan ang mga sumusunod na hakbang</p>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <span class="badge priority-badge badge-high">Mataas na Priority</span>
+                            <h4 class="card-title">Error Message Analysis</h4>
+                            <p class="card-text">Ang error messages ay naglalaman ng mahalagang clue sa problema.</p>
+                            
+                            <div class="troubleshooting-step">
+                                <h6>Karaniwang Error Messages at Solusyon:</h6>
+                                <ul>
+                                    <li><strong>"404 Not Found"</strong> - Hindi makita ang pahina. I-check ang URL o maghintay ng ilang minuto</li>
+                                    <li><strong>"500 Internal Server Error"</strong> - May problema sa server. Maghintay at subukan muli mamaya</li>
+                                    <li><strong>"502 Bad Gateway"</strong> - Problema sa komunikasyon sa pagitan ng servers. I-clear ang cache o maghintay</li>
+                                    <li><strong>"503 Service Unavailable"</strong> - Maraming traffic o maintenance. Subukan muli pagkatapos ng ilang minuto</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <span class="badge priority-badge badge-medium">Gitnang Priority</span>
+                            <h4 class="card-title">Check ng Server Status</h4>
+                            <p class="card-text">Alamin kung ikaw lang ang nakakaranas ng problema o lahat ng users.</p>
+                            
+                            <div class="troubleshooting-step">
+                                <h6>Paano i-check:</h6>
+                                <ul>
+                                    <li>Bisitahin ang status page ng Websheet Organizer (kung available)</li>
+                                    <li>Gumamit ng third-party website monitoring tools</li>
+                                    <li>Makipag-ugnayan sa ibang users para malaman kung sila rin ay apektado</li>
+                                    <li>Subaybayan ang official social media accounts para sa anunsyo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mt-4">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <span class="badge priority-badge badge-low">Mababang Priority</span>
+                            <h4 class="card-title">Local Device Checks</h4>
+                            <p class="card-text">Siguraduhing walang problema sa iyong device o settings.</p>
+                            
+                            <div class="troubleshooting-step">
+                                <h6>Mga dapat i-verify:</h6>
+                                <ul>
+                                    <li>I-restart ang iyong computer o device</li>
+                                    <li>I-update ang iyong browser sa latest version</li>
+                                    <li>Temporaryong i-disable ang mga browser extensions</li>
+                                    <li>Subukan ang incognito/private browsing mode</li>
+                                    <li>I-check ang firewall at antivirus settings</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mt-4">
+                    <div class="card solution-card">
+                        <div class="card-body">
+                            <span class="badge priority-badge badge-high">Emergency</span>
+                            <h4 class="card-title">Data Recovery Process</h4>
+                            <p class="card-text">Kritikal na hakbang para maiwasan ang permanenteng pagkawala ng data.</p>
+                            
+                            <div class="troubleshooting-step">
+                                <h6>Mga dapat gawin:</h6>
+                                <ol>
+                                    <li>Huwag mag-panic - karamihan ng crash ay temporary lang</li>
+                                    <li>Kung posible, kunin ang screenshot ng error message</li>
+                                    <li>I-document ang mga huling ginawa bago nag-crash</li>
+                                    <li>Gumamit ng backup system kung available</li>
+                                    <li>Makipag-ugnayan agad sa technical support</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevention Section -->
+    <section id="prevention" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Mga Hakbang sa Pag-iwas sa Crash</h2>
+            <p class="text-center mb-5">Mas mainam na maiwasan ang problema kaysa maghanap ng solusyon</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="prevention-tip">
+                        <h4><i class="fas fa-save text-purple me-2"></i> Regular na Backup</h4>
+                        <p>Laging gumawa ng backup ng iyong mahahalagang data. Itakda ang automatic backup kung available.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="prevention-tip">
+                        <h4><i class="fas fa-sync-alt text-purple me-2"></i> Panatilihing Updated</h4>
+                        <p>Siguraduhing laging updated ang iyong browser at operating system.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="prevention-tip">
+                        <h4><i class="fas fa-memory text-purple me-2"></i> Iwasan ang Overloading</h4>
+                        <p>Huwag maglagay ng masyadong maraming data nang sabay-sabay. Magbahagi ng malalaking task sa mas maliit.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="prevention-tip">
+                        <h4><i class="fas fa-plug text-purple me-2"></i> Stable na Internet Connection</h4>
+                        <p>Gumamit ng reliable na internet connection lalo na kapag nagpo-process ng malalaking data.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-purple mt-4" style="background-color: #e1bee7; border-left: 4px solid #7b1fa2;">
+                <h4><i class="fas fa-exclamation-triangle me-2"></i> Mahalagang Paalala</h4>
+                <p>Kung nag-crash ang system habang may ginagawa kang mahalagang pagbabago, huwag agad mag-logout. Maaaring ma-recover ang iyong session pagbalik ng system. Kunin ang screenshot ng error message at itala ang oras ng crash para makatulong sa troubleshooting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contact Section -->
+    <section class="py-5 bg-purple-light">
+        <div class="container">
+            <h2 class="text-center section-title">Emergency Contact Information</h2>
+            
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="emergency-contact">
+                        <h3 class="text-center"><i class="fas fa-life-ring me-2"></i>Technical Support</h3>
+                        <p class="text-center">Maaaring kontakin ang mga sumusunod kung hindi maresolba ang problema:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-envelope fa-2x text-purple me-3"></i>
+                                    <div>
+                                        <h5 class="mb-0">Email Support</h5>
+                                        <p class="mb-0">support@websheetorganizer.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-phone fa-2x text-purple me-3"></i>
+                                    <div>
+                                        <h5 class="mb-0">Emergency Hotline</h5>
+                                        <p class="mb-0">(02) 1234-5678</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fab fa-facebook fa-2x text-purple me-3"></i>
+                                    <div>
+                                        <h5 class="mb-0">Facebook Page</h5>
+                                        <p class="mb-0">/WebsheetOrganizerPH</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-comments fa-2x text-purple me-

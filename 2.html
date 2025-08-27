@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Websheet Organizer - Gabay sa Paggamit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .step-card {
+            transition: transform 0.3s;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .feature-box {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        .usage-step {
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+            background-color: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-table-cells-large me-2"></i>Websheet Organizer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#intro">Panimula</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#setup">Pag-setup</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#interface">Interface</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Mga Tampok</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#uses">Mga Gamit</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Websheet Organizer</h1>
+            <p class="lead">Ang komprehensibong gabay sa pag-organisa at pag-automate ng iyong data</p>
+            <a href="#intro" class="btn btn-light btn-lg mt-3">Simulan ang Iyong Paglalakbay</a>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Ano ang Websheet Organizer?</h2>
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card step-card">
+                        <div class="card-body text-center">
+                            <p class="card-text lead">
+                                Ang Websheet Organizer ay isang malakas at flexible na online platform para sa pag-organisa at pag-automate ng iyong data o files. Ito ay isang all-in-one solution para sa iyong pangangailangan sa pamamahala ng impormasyon.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Database para sa Negosyo</h3>
+                        <p>Perpekto para sa inventory management, customer relationship management, at sales tracking</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Project Management Tool</h3>
+                        <p>Planuhin, subaybayan, at pamahalaan ang iyong mga proyekto nang mahusay</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Customized Work Management</h3>
+                        <p>Gumawa ng custom na sistema na naaayon sa iyong partikular na pangangailangan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup Section -->
+    <section id="setup" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Bahagi 1: Pagpapakilala at Pag-setup</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card step-card">
+                        <div class="card-body text-center">
+                            <div class="step-number">1</div>
+                            <h3>Pag-access at Paggawa ng Account</h3>
+                            <div class="usage-step">
+                                <h5>Bumisita sa website:</h5>
+                                <p>Pumunta sa official website ng Websheet Organizer o ang specific URL na ibinigay sa iyo</p>
+                            </div>
+                            <div class="usage-step">
+                                <h5>Mag-sign up:</h5>
+                                <p>Magrehistro gamit ang iyong email address</p>
+                            </div>
+                            <div class="usage-step">
+                                <h5>Lumikha ng Pangalan ng File:</h5>
+                                <p>Karaniwan, ang unang hakbang ay ang paggawa ng pangalan ng file upang mabilis matukoy o malaman kung ano ito</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card step-card">
+                        <div class="card-body text-center">
+                            <div class="step-number">2</div>
+                            <h3>Pag-navigate sa Interface</h3>
+                            <p>Kapag nakapasok ka na, makikita mo ang sumusunod na layout:</p>
+                            
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <strong>Topbar:</strong> Nagpapakita ng listahan ng Templates ng files organizer o information organizer, Proseso ng pag-gawa, request o mga nais ipagawa at admin login
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Main Workspace (Gitna):</strong> Dito mo makikita ang browse template (Paghahanap ng template na iyong nais) at custom design (kung nais mong gumawa ng sariling design)
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Lower Part:</strong> Makikita mo rito ang mga possible mong gawin sa website na ito tulad ng portfolio o iba pa
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interface Section -->
+    <section id="interface" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Pag-navigate sa Interface</h2>
+            
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <ul class="nav nav-tabs card-header-tabs" id="interfaceTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="topbar-tab" data-bs-toggle="tab" data-bs-target="#topbar" type="button" role="tab">Topbar</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="workspace-tab" data-bs-toggle="tab" data-bs-target="#workspace" type="button" role="tab">Main Workspace</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="lower-tab" data-bs-toggle="tab" data-bs-target="#lower" type="button" role="tab">Lower Part</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content" id="interfaceTabsContent">
+                                <div class="tab-pane fade show active" id="topbar" role="tabpanel">
+                                    <h4>Topbar Navigation</h4>
+                                    <p>Ang topbar ay naglalaman ng mga sumusunod na mahahalagang seksyon:</p>
+                                    <ul>
+                                        <li><strong>Templates:</strong> Iba't ibang pre-designed na template para sa mga files organizer o information organizer</li>
+                                        <li><strong>Proseso ng Pag-gawa:</strong> Gabay sa kung paano gumawa ng mga bagong proyekto o sistema</li>
+                                        <li><strong>Mga Request:</strong> Para sa mga nais ipagawa o customizations</li>
+                                        <li><strong>Admin Login:</strong> Para sa mga taong may posisyon o bumuo ng system na ito</li>
+                                    </ul>
+                                </div>
+                                <div class="tab-pane fade" id="workspace" role="tabpanel">
+                                    <h4>Main Workspace</h4>
+                                    <p>Ang gitnang bahagi ng interface ay kung saan nangyayari ang pangunahing trabaho:</p>
+                                    <ul>
+                                        <li><strong>Browse Template:</strong> Paghahanap ng template na iyong nais gamit sa iyong proyekto</li>
+                                        <li><strong>Custom Design:</strong> Paggawa ng sariling design kung nais mong magkaroon ng mas personalized na sistema</li>
+                                        <li><strong>Preview Area:</strong> Kung saan maaari mong makita ang hitsura ng iyong ginagawa</li>
+                                    </ul>
+                                </div>
+                                <div class="tab-pane fade" id="lower" role="tabpanel">
+                                    <h4>Lower Part</h4>
+                                    <p>Ang ibaba ng interface ay naglalaman ng karagdagang impormasyon at mga opsyon:</p>
+                                    <ul>
+                                        <li><strong>Portfolio:</strong> Mga halimbawa ng mga nagawa nang proyekto</li>
+                                        <li><strong>Mga Tutorial:</strong> Mga gabay para sa paggamit ng iba't ibang features</li>
+                                        <li><strong>Suporta:</strong> Impormasyon kung paano makipag-ugnayan para sa tulong</li>
+                                        <li><strong>Mga Karagdagang Opsyon:</strong> Iba pang mga function na maaaring gamitin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Mga Advanced na Tampok</h2>
+            
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-magic me-2"></i>Customization</h3>
+                            <p>Ang Websheet Organizer ay nagbibigay-daan sa iyo na i-customize ang halos lahat ng aspeto ng iyong workspace:</p>
+                            <ul>
+                                <li>Mga custom na field at formula</li>
+                                <li>Personalized na mga dashboard</li>
+                                <li>Adaptable na mga workflow</li>
+                                <li>Mga template na naaayon sa iyong industriya</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-robot me-2"></i>Automation</h3>
+                            <p>I-automate ang iyong mga gawain upang makatipid ng oras at pagbawas ng manual na trabaho:</p>
+                            <ul>
+                                <li>Mga automated na workflow</li>
+                                <li>Mga notification at alert</li>
+                                <li>Mga scheduled na ulat</li>
+                                <li>Auto-population ng data</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-chart-line me-2"></i>Analytics at Reporting</h3>
+                            <p>Gumawa ng makabuluhang insights mula sa iyong data:</p>
+                            <ul>
+                                <li>Customizable na mga dashboard</li>
+                                <li>Real-time na mga analytics</li>
+                                <li>Mga visual na representasyon ng data</li>
+                                <li>Mga na-export na ulat</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body">
+                            <h3><i class="fas fa-users me-2"></i>Collaboration</h3>
+                            <p>Makipagtulungan nang malapit sa iyong team:</p>
+                            <ul>
+                                <li>Real-time na co-editing</li>
+                                <li>Mga komento at mentions</li>
+                                <li>Mga assignment ng task</li>
+                                <li>Pagbabahagi ng mga kontrol</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Uses Section -->
+    <section id="uses" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Mga Karaniwang Gamit</h2>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <h3>Inventory Management</h3>
+                            <p>Subaybayan ang iyong imbentoryo nang real-time, gumawa ng mga automated na restocking alert, at pag-aralan ang mga trend ng sales.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>Customer Relationship Management</h3>
+                            <p>Panatilihin ang lahat ng impormasyon ng customer sa isang lugar, subaybayan ang mga pakikipag-ugnayan, at pamahalaan ang mga lead.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card step-card h-100">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3>Project Management</h3>
+        

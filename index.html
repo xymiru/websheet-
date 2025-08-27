@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEBSHEET</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="semaj.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="logo">
+          <i class="fas fa-pencil-ruler"></i>
+          <span>WEBSHEET</span>
+        </a>
+        <div class="nav-links">
+          <a href="#layouts"><i class="fas fa-layer-group"></i>Templates</a>
+          <a href="#process"><i class="fas fa-cogs"></i>Process</a>
+          <a href="#request"><i class="fas fa-file-alt"></i>Request</a>
+          <a href="#" id="admin-login"><i class="fas fa-user-alt"></i>Admin</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Layout mo code ko!!</h1>
+      <p>"Anong template-template? Websyet namin 'to'"</p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="#layouts" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i>Browse Templates</a>
+        <a href="#request" class="btn btn-outline">Get Custom Design</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout Templates -->
+  <section id="layouts" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Featured Layout Templates</h2>
+        <p>Choose from our collection of professionally designed website templates</p>
+      </div>
+      
+      <div class="layout-grid">
+        <div class="layout-card">
+          <div class="layout-preview">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Portfolio Template">
+            <span class="layout-badge">Popular</span>
+          </div>
+          <div class="layout-info">
+            <h3>Creative Portfolio</h3>
+            <p>Perfect for designers, photographers, and artists to showcase their work in a modern layout.</p>
+            <div class="layout-meta">
+              <span class="layout-price">PHP.250</span>
+              <button class="btn btn-primary" onclick="openRequestModal('Creative Portfolio')">
+                <i class="fas fa-paper-plane"></i> Request
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="layout-card">
+          <div class="layout-preview">
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Business Template">
+            <span class="layout-badge">New</span>
+          </div>
+          <div class="layout-info">
+            <h3>Business Pro</h3>
+            <p>Professional corporate design with service sections, team profiles, and client testimonials.</p>
+            <div class="layout-meta">
+              <span class="layout-price">PHP.569</span>
+              <button class="btn btn-primary" onclick="openRequestModal('Business Pro')">
+                <i class="fas fa-paper-plane"></i> Request
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="layout-card">
+          <div class="layout-preview">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="E-commerce Template">
+          </div>
+          <div class="layout-info">
+            <h3>E-commerce</h3>
+            <p>Complete online store solution with product showcase, cart functionality, and checkout flow.</p>
+            <div class="layout-meta">
+              <span class="layout-price">PHP.785</span>
+              <button class="btn btn-primary" onclick="openRequestModal('E-commerce')">
+                <i class="fas fa-paper-plane"></i> Request
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Process -->
+  <section id="process" class="section" style="background-color: var(--primary-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Design Process</h2>
+        <p>We follow a structured approach to deliver exceptional results for every project</p>
+      </div>
+      
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h3>Discovery</h3>
+          <p>We analyze your requirements and goals to create a design strategy tailored to your needs.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-icon">
+            <i class="fas fa-pencil-ruler"></i>
+          </div>
+          <h3>Wireframing</h3>
+          <p>Our designers create wireframes to establish the structure and layout of your website.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-icon">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3>Design</h3>
+          <p>We develop high-fidelity mockups with your brand colors, typography, and visual elements.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Development</h3>
+          <p>Our developers bring the design to life with clean, responsive code and functionality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request Form -->
+  <section id="request" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Request a Custom Layout</h2>
+        <p>Tell us about your project and we'll create a design that matches your vision</p>
+      </div>
+      
+      <form id="design-request-form" class="request-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="company">Company/Organization</label>
+          <input type="text" id="company">
+        </div>
+        
+        <div class="form-group">
+          <label for="template">Template Preference</label>
+          <select id="template">
+            <option value="">Select a template</option>
+            <option value="Creative Portfolio">Creative Portfolio</option>
+            <option value="Business Pro">Business Pro</option>
+            <option value="E-commerce">E-commerce</option>
+            <option value="Custom">Custom Design</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="budget">Budget Range</label>
+          <select id="budget">
+            <option value="PHP.1000-PHP.2000">PHP.1000-PHP.2000</option>
+            <option value="PHP.3000-PHP.4000">PHP.3000-PHP.4000</option>
+            <option value="PHP.5000-PHP.10000">PHP.5000-PHP.10000</option>
+            <option value="Custom Quote">Custom Quote</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="description">Project Description</label>
+          <textarea id="description" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-paper-plane"></i> Submit Request
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin Panel -->
+  <div class="container">
+    <div id="admin-panel" class="admin-panel">
+      <div class="admin-header">
+        <h2>Design Requests</h2>
+        <button class="btn btn-outline" onclick="logoutAdmin()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+      
+      <table class="requests-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Template</th>
+            <th>Budget</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="requests-list">
+          <!-- Requests will be populated here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>LayoutCraft</h3>
+          <p>Creating beautiful, functional website layouts for businesses and creatives worldwide.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Business</a></li>
+            <li><a href="#">E-commerce</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#">Custom Design</a></li>
+            <li><a href="#">Responsive Development</a></li>
+            <li><a href="2.html">Navigational Tips</a></li>
+            <li><a href="3.html">Maintenance</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul>
+            <li><i class="fas fa-envelope"></i> secret@gmail.com</li>
+            <li><i class="fas fa-phone"></i> 09152ikaw na bahala mag tuloy</li>
+            <li><i class="fas fa-map-marker-alt"></i> 143 Labu Street Maputok City</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 Websyet. All rights reserved.<br>Created by krid</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- login -->
+  <div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 400px;">
+      <h2 style="margin-bottom: 1.5rem; text-align: center;">Admin Login</h2>
+      <form id="admin-login-form">
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;"><i class="fas fa-user"></i>Username</label>
+          <input type="text" id="admin-username" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;" required>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="admin-password" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;" required>
+        </div><button type="submit" style="width: 100%; padding: 0.75rem; background-color: var(--primary); color: white; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;"><i class="fas fa-sign-in-alt"></i>Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Request Modal -->
+  <div id="request-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 500px;">
+      <h2 style="margin-bottom: 1.5rem;">Request: <span id="modal-template-name"></span></h2>
+      <form id="quick-request-form">
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Name</label>
+          <input type="text" id="modal-name" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;" required>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email</label>
+          <input type="email" id="modal-email" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;" required>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Project Details</label>
+          <textarea id="modal-details" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; min-height: 100px;" required></textarea>
+        </div>
+        <button type="submit" style="width: 100%; padding: 0.75rem; background-color: var(--primary); color: white; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+</body>
+
+<script src="semaj.js"></script>
+</html>
